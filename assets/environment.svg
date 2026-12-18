@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="340" viewBox="0 0 510 340" fill="none">
+  <title>One scenario specification connects to two matching lab environments</title>
+  <defs>
+    <pattern id="grid" width="32" height="18" patternUnits="userSpaceOnUse">
+      <g fill="#8096cf" opacity=".55"><circle cx="8" cy="5" r="1"/><circle cx="24" cy="14" r="1"/></g>
+    </pattern>
+    <g id="base" stroke="#6480c5" stroke-width="1.5" stroke-linejoin="round">
+      <path d="m-90 9 90 50 90-50v-9H-90Z" fill="#b5c8f9"/>
+      <path d="m-90 0 90-50 90 50-90 50Z" fill="#e7eeff"/>
+      <path d="M0 50v9m-71-59 71-39L71 0 0 39Z" stroke="#90a5db" stroke-dasharray="4 4"/>
+    </g>
+    <g id="server" stroke="#304eaf" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M-39-17v17L0 22 39 0v-17Z" fill="#b8cdfd"/>
+      <path d="M0 22V5l39-22V0Z" fill="#4868c5"/>
+      <path d="m-39-17 39-22 39 22L0 5Z" fill="white"/>
+      <path d="m-32-5 15 8" stroke-linecap="round" stroke-width="3"/><circle cx="-8" cy="8" r="1.6" fill="#304eaf"/>
+      <path d="m10 8 21-12" stroke="#fff" stroke-dasharray="2 2"/>
+    </g>
+    <g id="lab">
+      <use href="#base"/><use href="#server" y="0"/><use href="#server" y="-23"/><use href="#server" y="-46"/>
+      <path d="m-14-63 14-8 14 8-14 8Z" fill="#304eaf"/>
+    </g>
+  </defs>
+  <rect x="2" y="2" width="506" height="336" fill="url(#grid)"/>
+  <g stroke="#4868c5" stroke-width="2.5">
+    <path d="M255 123v66l-115 63m115-63 115 63" stroke-dasharray="6 5"/>
+    <path d="m174 107-77 43v85m239-128 77 43v85"/>
+    <circle cx="255" cy="189" r="6" fill="white"/><circle cx="97" cy="150" r="5" fill="#b5c8f9"/><circle cx="413" cy="150" r="5" fill="#b5c8f9"/>
+  </g>
+  <use href="#base" x="255" y="108"/>
+  <g stroke="#304eaf" stroke-linejoin="round" stroke-width="2">
+    <path d="M209 18h66l26 26v77h-92Z" fill="#b5c8f9" transform="translate(-5 4)"/>
+    <path d="M209 18h66l26 26v77h-92Z" fill="white"/>
+    <path d="M275 18v26h26" fill="#d9e5ff"/>
+    <path d="M224 62h35m-24 13h49m-49 13h27m-38 13h48" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="222" y="45" font-family="monospace" font-size="17" font-weight="bold" fill="#304eaf">SDL</text>
+  <use href="#lab" x="123" y="253"/><use href="#lab" x="387" y="253"/>
+</svg>
