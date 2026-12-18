@@ -10,7 +10,7 @@ These are the combinations used by the guides, reviewed December 18, 2026.
 | [Library exercise](scenario.md) | [Core 11.0.2](https://github.com/OpenRAE/rae/tree/v11.0.2), CPython 3.14 | The expected commands and diagnostics use this version. |
 | [Pack wizard](pack.md) | [env-packs 7.3.0](https://github.com/OpenRAE/env-packs/tree/v7.3.0), Linux and Python 3.14 | The wizard needs a Linux filesystem operation. |
 | [Local TechVault](techvault.md) | [LilRAE 10.2.0](https://github.com/OpenRAE/lilrae/tree/v10.2.0) with [pack 7.2.4](https://github.com/OpenRAE/env-packs/tree/v7.2.4/packs/techvault) | A new pack release can fail the adapter’s digest check. |
-| [Shared workspace](bigrae.md) | [BigRAE 4.2.0](https://github.com/OpenRAE/bigrae/tree/v4.2.0) uses core 12 and pack tooling 7.2.3 | The operator controls the installed versions and images. |
+| [Shared workspace](workspace.md) | [BigRAE 4.2.0](https://github.com/OpenRAE/bigrae/tree/v4.2.0) uses core 12 and pack tooling 7.2.3 | The operator controls the installed versions and images. |
 | [CAGE-2 example](integration.md#evaluate-a-simulator-adapter) | [Research revision](https://github.com/OpenRAE/adapters/blob/0272949fa964920a7e06fb56f6d7051054756b5b/docs/researcher-guide.md) with core 3.3.0 | The native task is blocked in this revision. |
 
 Use separate environments for the file exercises, local range and simulator.

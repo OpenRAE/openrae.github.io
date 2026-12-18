@@ -13,10 +13,6 @@
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
-         <loc>https://openrae.dev/bigrae/</loc>
-         <lastmod>2026-12-18</lastmod>
-    </url>
-    <url>
          <loc>https://openrae.dev/changes/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
@@ -118,6 +114,10 @@
     </url>
     <url>
          <loc>https://openrae.dev/uses/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://openrae.dev/workspace/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
 </urlset>

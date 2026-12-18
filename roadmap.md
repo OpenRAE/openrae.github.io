@@ -49,7 +49,7 @@ For a course, keep the tested host and pack versions available until you have re
 
 The [on-premises design](https://github.com/OpenRAE/bigrae/milestone/46) considers RKE2 and Proxmox/KVM.
 Other milestones cover [AWS EKS](https://github.com/OpenRAE/bigrae/milestone/33) and [event communications](https://github.com/OpenRAE/bigrae/milestone/34).
-The [shared lab guide](bigrae.md) assumes a qualified Google Cloud installation.
+The [shared lab guide](workspace.md) assumes a qualified Google Cloud installation.
 If a different platform is essential, ask for a deployment demonstration there before booking an event.
 
 ## Simulator adapters

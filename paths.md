@@ -61,8 +61,8 @@ Choose the question closest to yours. Each link goes directly to the example, in
 - <span id="j30"></span><span id="j31"></span>[Can this machine run TechVault?](techvault.md){ #u37 }
 - <span id="j33"></span>[Are all eight hosts reporting?](techvault.md#read-a-start-result){ #u38 }
 - <span id="j34"></span><span id="j35"></span>[What do I save before stopping the lab?](techvault.md#preserve-evidence-and-finish){ #u39 }
-- <span id="j36"></span><span id="j39"></span>[How do I start and finish a session in my workspace?](bigrae.md){ #u40 }
-- <span id="j38"></span>[Why is the scenario visible but unavailable?](bigrae.md#check-the-deployment){ #u41 }
+- <span id="j36"></span><span id="j39"></span>[How do I start and finish a session in my workspace?](workspace.md){ #u40 }
+- <span id="j38"></span>[Why is the scenario visible but unavailable?](workspace.md#check-the-deployment){ #u41 }
 - <span id="j37"></span>[What will a shared deployment cost us?](hosting.md){ #u42 }
 - <span id="j43"></span>[Did the worker finish before it stopped responding?](hosting.md#recover-an-interrupted-trial){ #u43 }
 

@@ -8,7 +8,7 @@ Choose the row that describes what you already have.
 | A browser | [Check a research result](evidence.md) |
 | Python and a text editor | [Describe a library network](scenario.md) |
 | An isolated machine you can rebuild | [Check the local requirements](#check-the-local-option) |
-| A BigRAE workspace | [Try the two-machine example](bigrae.md) |
+| A BigRAE workspace | [Try the two-machine example](workspace.md) |
 | An event invitation | [Find your team](events.md) |
 
 ## No machines to start
@@ -28,7 +28,7 @@ Read the [host requirements](https://github.com/OpenRAE/lilrae/blob/v10.2.0/docs
 ## A workspace or an invitation
 
 BigRAE lets an operator provide workspaces to multiple teams. If the operator gave you an account,
-start with [your assigned workspace](bigrae.md). For an event, use the link in your invitation.
+start with [your assigned workspace](workspace.md). For an event, use the link in your invitation.
 
 If you will provide the machines, check [hosting and retention costs](hosting.md) before promising places.
 A catalog listing alone cannot tell you whether your deployment can launch that exercise.

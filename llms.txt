@@ -25,7 +25,7 @@
 - [Review an infrastructure change](changes.md)
 - [Check and share a pack](sharing.md)
 - [Run TechVault on LilRAE](techvault.md)
-- [Use a BigRAE workspace](bigrae.md)
+- [Use a BigRAE workspace](workspace.md)
 - [Plan a BigRAE deployment](hosting.md)
 - [Join a CTF](events.md)
 - [Teach or organize an event](teaching.md)
