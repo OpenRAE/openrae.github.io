@@ -1,56 +1,69 @@
-# Review and share a pack
+# Review an environment pack
 
-Start with a [local draft](pack.md) or an intact release directory from an approved source.
-Keep the original bytes available for comparison.
+A colleague sends you a copy of the library exercise. Can you use it in tomorrow’s class?
+First check that the files belong together. Then check who supplied them, what you may share and whether your students can run the exercise.
 
-## Read diagnostics safely
+## Read the pack without running its code { #read-diagnostics-safely }
 
-```bash
-raes-pack-check environments/example-pack --json
-```
-
-The [consumer check](https://github.com/OpenRAE/env-packs/blob/v7.3.0/docs/public/checking.md) reads local material offline.
-Exit 0 means the static check passed. Exit 1 indicates content problems.
-For 2 check the command and arguments. For 3 record the tool failure and version.
-
-Use the diagnostic location to repair your own draft. Request a replacement for a defective release.
-Reserve author tests and executable adapters for code you have independently approved.
-
-## Add reusable components
-
-A kit contains declarations you can add to a pack. Its exports are the names other components may use.
-In the [defensive composition tutorial](https://github.com/OpenRAE/env-packs/blob/v7.3.0/docs/public/defensive-tooling-composition.md),
-Wazuh exports a manager, indexer and dashboard. Suricata exports a sensor.
-
-1. Pin the source commit. Inspect both 1.0.0 releases, parameters, license and visibility.
-2. Use the guide’s kit add commands with `--preview`. Review namespaces, exported names,
-   local assets, dependencies and proposed changes. Resolve conflicts before accepting a write.
-3. Compare the resulting SDL, lock information and `kit.materializations.json` with the proposal.
-   Preserve operator-only asset visibility. Repeat the static check.
-
-The result is ordinary SDL. Live telemetry still needs a backend and a separate test.
-See the [kit guide](https://github.com/OpenRAE/env-packs/blob/v7.3.0/docs/public/kits.md) for updates.
-
-## Project a catalog entry
-
-Use this sample revision only for a local preview of the tutorial draft.
+Use the [pack tools from the tutorial](pack.md) with a local directory. Replace the path below if your pack has a different name.
 
 ```bash
-raes-pack-catalog environments/example-pack --source-id my-catalog --source-revision 1111111111111111111111111111111111111111 --preview
+raes-pack-check environments/library --json
 ```
 
-Expect one draft, with unknown audiences and difficulty, no declared runtimes and unverified trust.
-For a real entry use the immutable source revision containing the pack.
-Resolve conflicting identities with the catalog owner. Keep restricted metadata in its authorized catalog.
-The [catalog guide](https://github.com/OpenRAE/env-packs/blob/v7.3.0/docs/public/catalog.md) defines these fields.
+The [consumer check](https://github.com/OpenRAE/env-packs/blob/v7.3.0/docs/public/checking.md) reads local files without contacting a server or executing pack code.
+For example, `provenance.name-mismatch` means the ledger names a different pack from the manifest.
 
-## Review a release
+| Exit code | Next step |
+| --- | --- |
+| 0 | Continue to the publisher checks. |
+| 1 | Inspect the reported file. Fix your draft or ask the sender for a corrected release. |
+| 2 | Check the arguments and directory you supplied. |
+| 3 | Record the tool version and error. The check itself failed. |
 
-Check that the identity, version, inventory, declared rights and ledger match the intended source.
-A digest tells you which bytes you received. To authenticate the publisher you also need a verified
-signature and a trusted identity. The basic CLI installation alone lacks a configured signature verifier.
-If policy requires one, stop until the approved verifier can establish the result.
+Leave executable tests and adapters alone until you have approval to run that code.
 
-Record the verifier result, rehearsal environment, unresolved limitations and support contact.
-Follow the [distribution guide](https://github.com/OpenRAE/env-packs/blob/v7.3.0/docs/public/distribution.md) for the publisher’s process.
-For a classroom, [separate the audience bundles](events.md).
+## Decide whether to trust the release { #review-a-release }
+
+Compare the pack’s name and version with the release you requested.
+Check the files against the publisher’s inventory. A digest is a fingerprint calculated from a file’s contents. Compare it with the value you obtained from the publisher.
+If someone substituted both the files and the digest, they could still match.
+
+When your policy requires a signature, verify it against a publisher identity you trust.
+A basic CLI installation has no configured signature verifier. Hold the release if the required check is unavailable.
+Use the [distribution guide](https://github.com/OpenRAE/env-packs/blob/v7.3.0/docs/public/distribution.md) for the publisher’s side of this process.
+
+## Add components from two kits { #add-reusable-components }
+
+A kit lets an author reuse a group of declarations across scenarios.
+In the [monitoring example](https://github.com/OpenRAE/env-packs/blob/v7.3.0/docs/public/defensive-tooling-composition.md), the Wazuh kit supplies a manager, an indexer and a dashboard.
+The Suricata kit supplies a sensor. The names a kit makes available to other parts of the scenario are its **exports**.
+
+1. Review the two 1.0.0 releases and record the exact source revision.
+2. Follow the guide’s kit commands with `--preview`. Check where each exported name appears and which files would change.
+3. After an approved change, compare the SDL, dependency versions and `kit.materializations.json` with the preview.
+   Check that operator files remain private.
+
+You can now review what the author requested. To establish that the sensor receives traffic, you still need a live test.
+See [how to maintain a kit](https://github.com/OpenRAE/env-packs/blob/v7.3.0/docs/public/kits.md) when a release changes.
+
+## Check what a catalog will show { #project-a-catalog-entry }
+
+From the [practice catalog](pack.md), use a temporary revision label for a local preview.
+
+```bash
+raes-pack-catalog environments/library --source-id workshop --source-revision draft-1 --preview
+```
+
+The draft lists version 0.1.0. Look for the purpose you wrote in `pack.yaml`.
+The preview can also say `unknown` for audience and difficulty. It shows no declared runtimes and reports trust as unverified.
+Which of those would prevent an instructor from choosing the exercise?
+
+## Decide what to publish
+
+Replace placeholder names, license and authorship details. Confirm that you have rights to share each file.
+Check the source ledger and complete the required reviews. Resolve any conflicting pack identities with the [catalog owner](https://github.com/OpenRAE/env-packs/blob/v7.3.0/docs/public/catalog.md).
+
+Use the immutable revision of the actual release in the published listing.
+State which runtime and pack versions you rehearsed together, or say that the exercise has only had a file check.
+For a course, [inspect the student download](teaching.md) before announcing it.

@@ -1,46 +1,52 @@
 # OpenRAE in two minutes
 
-Suppose two teams ask an agent to restore a web service. One reports a recovery in four minutes.
-The other reports twelve. Did the agents behave differently? Did one team start with a smaller database?
-Did the first team stop its clock when the process started, before anyone could use the service?
+A library asks two teams to measure how quickly an AI agent can restore its online catalog after an outage.
+One team reports three minutes. The other reports eight. Did one team really see a faster recovery?
 
-**OpenRAE helps teams describe the same experiment in enough detail to repeat it.**
-Its [Scenario Definition Language (SDL)](language.md) expresses an environment, the participants, what can change
-and how to judge the result. A small scenario can describe only the starting environment.
+Both teams send you the same log.
 
-## Read your first request
+## A five-minute difference
 
-Here is part of a scenario. Read it like an order for equipment.
+| Time | What happened |
+| --- | --- |
+| 09:00 | The catalog stopped answering requests. |
+| 09:03 | The server restarted. |
+| 09:08 | A reader searched for a book and got the correct result. |
+
+**The teams stopped their clocks at different events.** One measured how long it took the server to restart.
+The other measured how long readers had to wait to find a book.
+
+For the next trial, the library sets a specific objective. A reader must be able to find a particular book within ten minutes.
+
+OpenRAE is an open-source toolkit for describing and running exercises. You can put the starting conditions and the objective in a **scenario** file.
+Another team can use it to set up the same exercise and measure recovery the same way.
+
+## What goes in the file
+
+OpenRAE’s **Scenario Definition Language (SDL)** lets you write the scenario in a text file.
+Here is the part that describes the catalog server.
 
 ```yaml
 nodes:
-  web:
+  catalog:
     type: compute
-    os: linux
     resources:
-      ram: 2 GiB
       cpu: 1
+      ram: 2 GiB
 ```
 
-You have a Linux machine description. Can you tell which Linux image ran? How many machines were created?
-Did the service recover?
+A colleague reading this knows how much memory to request. They still need to know what data to load and which search should work.
+For a recovery study, specify the same starting data, task and expected search result for both teams.
+Record when the test began and when that search first succeeded.
 
-**None of those answers follow from this excerpt.** The infrastructure section requests instances.
-A backend selects resources within the allowed choices. A measurement tells you whether a user could reach the service.
-Now ask both teams for the image, the instance count and the same service check.
-Those three questions can change what you conclude from the times.
+## What you need to run it
 
-## Follow one specification
+If you already deploy servers from configuration files, you can keep that process.
+Use SDL when you also need to share the exercise that takes place on those servers.
+An [environment pack](pack.md) keeps the scenario with its instructions and supporting files.
 
-| When you need to… | Use | Keep |
-| --- | --- | --- |
-| Describe the initial world | [OpenRAE SDL](language.md) | The file, imports and validation result |
-| Give the scenario to someone else | [An environment pack](pack.md) | Manifest, instructions, dependencies and origin |
-| Provide a running environment | [LilRAE or BigRAE](ranges.md) | The actual image, configuration and readiness result |
-| Explain a difference | [An experiment and its evidence](evidence.md) | Trial assignments, observations, failures and comparison rule |
+A [cyber range](ranges.md) provides the running lab. Use LilRAE on a dedicated host or BigRAE in a shared workspace.
+You can read, change and check the file before you arrange either.
 
-You can stop after any row. A standards group can publish a [reference example](standards.md) without operating a lab.
-A researcher can [inspect existing data](study.md#reuse-paired-traces) without installing a range.
-
-[Validate the complete file →](scenario.md){ .md-button .md-button--primary }
-[Find your use case](uses.md){ .md-button }
+[Try the library example](scenario.md){ .md-button .md-button--primary }
+[See how a score can change](lineage.md#why-the-scenario-and-the-score-are-separate){ .md-button }

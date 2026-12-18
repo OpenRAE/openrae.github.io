@@ -1,49 +1,51 @@
-# Compare recovery and infrastructure changes
+# Compare recovery plans
 
-Use a fictional environment or an approved, sanitized reconstruction.
-Keep customer records, credentials, production endpoints and incident evidence outside shared examples.
+Would the hospital have regained access to patient records sooner if the team had restored the database first?
+A reconstruction lets you try both orders without interrupting the hospital a second time.
 
-## Compare two recovery orders
+Use the [fictional hospital scenario](https://github.com/OpenRAE/rae/blob/main/examples/scenarios/hospital-ransomware-surgery-day.sdl.yaml) for this exercise.
+For a real incident, work in an approved isolated environment with sanitized data.
 
-1. Open the [hospital scenario](https://github.com/OpenRAE/rae/blob/main/examples/scenarios/hospital-ransomware-surgery-day.sdl.yaml).
-   Record the starting snapshot, clock, dependencies and the [three clinical checks](standards.md).
-   Stop if you cannot reconstruct the same starting point for both attempts.
-2. Write two permissible schedules. In A, restore the records service first. In B, restore imaging first.
-   Keep the staffing, backup version, deadlines and observation schedule fixed.
-   If a dependency rules out one schedule, document that constraint before comparing.
-3. For each attempt, record the first successful user request to each service, the catalog integrity result
-   and gaps in coverage. Compare when **all** required checks held within the window.
-4. Preserve failed attempts. A faster restart with an inconsistent catalog fails this acceptance rule.
-   A reconstruction can demonstrate a possible outcome under these assumptions.
-   It cannot tell you with certainty what would have happened in the original incident.
+## Reconstruct the starting conditions
 
-For another domain, inspect [port operations](https://github.com/OpenRAE/rae/blob/main/examples/scenarios/port-authority-surge-response.sdl.yaml).
-`blue-maintain-customs-integrity` requires both `customs-link-healthy` and `manifest-integrity-ok`.
-Reachability alone leaves the second question open.
+List what was available when the team began recovery. Include the backup version, failed services, remaining staff and dependencies between systems.
+Replace customer records with synthetic equivalents. Keep production credentials and endpoints outside the lab.
 
-## Read a change plan
+Save a starting snapshot that you can restore before each attempt.
+If the backup or a critical dependency differs between attempts, record that difference before comparing times.
 
-Use the environment from [the scenario tutorial](scenario.md).
-Save the upstream [first revision](https://github.com/OpenRAE/rae/blob/v11.0.2/examples/scenarios/reconciliation-demo-v1.sdl.yaml)
-and [second revision](https://github.com/OpenRAE/rae/blob/v11.0.2/examples/scenarios/reconciliation-demo-v2.sdl.yaml)
-as `v1.yaml` and `v2.yaml`. Use the raw YAML file view for each.
+## Test two restoration orders { #compare-two-recovery-orders }
 
-```bash
-raes processor reconcile v1.yaml v2.yaml --format json > changes.json
-```
+Use the [three clinical checks](standards.md#connect-the-clause-to-a-scenario).
+In the first attempt, restore access to records first. In the second, start with imaging.
+If either order violates a dependency, explain why the team could not have used it.
 
-Read `actions` first. The demonstration uses a synthetic snapshot of the first revision.
-It reports one creation, one deletion, two updates and ten unchanged entries.
-Look for the new cache, the retired resource, database memory increasing from 2 to 4 GiB
-and the refreshed health check. The web resource stays unchanged.
+Here are two invented results. In each case the backup catalog remained intact and each service stayed available once restored.
 
-This is a local comparison. Before proposing a real change, obtain the authorized inventory,
-compare it with the assumed baseline and resolve any drift. Keep the report or discard the three scratch files.
+| First service restored | Records available | Images available | Both available |
+| --- | --- | --- | --- |
+| Records | 8 minutes | 27 minutes | 27 minutes |
+| Imaging | 15 minutes | 20 minutes | 20 minutes |
 
-## Set a rollback test
+## Explain what the comparison tells you
 
-The [satellite example](https://github.com/OpenRAE/rae/blob/main/examples/scenarios/satcom-release-poisoning.sdl.yaml)
-separates `blue-revoke-artifact` from `blue-preserve-service`.
-For a release test, record the artifact version before and after rollback.
-Agree on an observation window and the maximum permitted interruption.
-Declare success only with both version and service evidence. [Keep the run record](study.md).
+Restoring records first helped anyone who needed only a record. Restoring imaging first let staff use both services seven minutes sooner.
+Which matters more depends on the hospital’s priorities.
+
+Report both times and the assumptions that made the test possible.
+A different result in a reconstruction cannot establish exactly what would have happened during the incident.
+
+<span id="read-a-change-plan"></span>
+
+For a change to the machines themselves, [compare two infrastructure plans](changes.md).
+
+## Decide whether a rollback worked { #set-a-rollback-test }
+
+The [satellite service example](https://github.com/OpenRAE/rae/blob/main/examples/scenarios/satcom-release-poisoning.sdl.yaml)
+has separate objectives for withdrawing a release and preserving service.
+Use the same distinction when testing a rollback.
+
+For example, require the previous version to be active within ten minutes and user requests to fail for at most one minute.
+Record the active version and the results of repeated user requests.
+A rollback that finishes in six minutes but interrupts service for three fails the second requirement.
+Keep both measurements with the test result.

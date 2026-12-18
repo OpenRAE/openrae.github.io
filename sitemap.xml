@@ -17,6 +17,14 @@
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
+         <loc>https://openrae.dev/changes/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://openrae.dev/duels/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
          <loc>https://openrae.dev/events/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
@@ -26,6 +34,10 @@
     </url>
     <url>
          <loc>https://openrae.dev/glossary/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://openrae.dev/hosting/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
@@ -45,6 +57,10 @@
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
+         <loc>https://openrae.dev/modules/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
          <loc>https://openrae.dev/operations/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
@@ -53,11 +69,19 @@
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
+         <loc>https://openrae.dev/participants/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
          <loc>https://openrae.dev/paths/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
          <loc>https://openrae.dev/ranges/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://openrae.dev/repeat/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
@@ -82,6 +106,10 @@
     </url>
     <url>
          <loc>https://openrae.dev/study/</loc>
+         <lastmod>2026-12-18</lastmod>
+    </url>
+    <url>
+         <loc>https://openrae.dev/teaching/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>

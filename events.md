@@ -1,39 +1,31 @@
-# Teach or join an event
+# Join a capture the flag event
 
-## Join a capture the flag event
+Use the event link your organizer sent you. BigRAE has a separate sign-in page for capture the flag (CTF) participants.
+If you are preparing the event yourself, use the [instructor and organizer guide](teaching.md).
 
-Use the organizer’s BigRAE CTF sign-in link. Your normal workspace login may lead to a different interface.
-Check the event name, team, assigned range, clock and permitted activities in the briefing.
+## Find your team
 
-Locate the staff help channel before starting. If the assignment is missing or the environment stalls,
-give staff the event and team identifiers. Leave recovery and lifecycle actions to the organizer.
-See the [participant guide](https://github.com/OpenRAE/bigrae/blob/v4.2.0/docs/features/ctf.md).
+A registration confirmation means the organizer received your request. Wait for approval and your event sign-in details.
+Your regular BigRAE workspace account uses a different login.
 
-## Prepare a class
+1. Sign in at the CTF address and follow any prompt to change your initial password.
+2. Check the event, team and remaining time on the dashboard.
+3. Open **Briefing** if available. Confirm what the organizer permits and where to ask for help.
+4. Open **Range**. Wait for the assigned lab to become ready.
 
-Give students one observable task. For example, identify why the [first scenario](scenario.md)
-passes parsing and fails validation after the edit. The learner should be able to restore the missing link.
-Offer a text copy of the YAML and diagnostics for students who cannot use a live terminal.
+The organizer manages these labs. You can leave Mission Control closed.
 
-Build a guided version with hints and an unguided version without them.
-Follow [two-audience bundles](https://github.com/OpenRAE/env-packs/blob/v7.3.0/docs/public/two-audience-bundles.md).
-Compare the scenario bytes and shared objective references across the two bundles.
-Keep facilitator notes and answers restricted. Inspect the finished student bundle from a student account.
-Withdraw any copy that includes the solution.
+## Get help with a missing assignment
 
-Rehearse with keyboard navigation, readable text and a fresh account.
-If the lab is unavailable, use the [evidence exercise](evidence.md) and have pairs explain one missing observation.
+Tell staff your event name, team, the status you see and when it last changed.
+Keep passwords and private connection files out of the report.
+If staff move your team to a spare lab, ask what happened to your work before continuing.
+Points may survive a move even when files on the old machines do not.
 
-## Rehearse a shared event
+The [participant manual](https://github.com/OpenRAE/bigrae/blob/v4.2.0/docs/features/ctf.md) covers event timing and access.
+When the event ends, remove any private connection profile you downloaded.
 
-1. Determine the largest concurrent team count. Add the recovery pool and facilitator ranges.
-   For 12 teams, two spares and one rehearsal range, check quota and budget for 15 ranges.
-2. In a rehearsal tenant, verify enrollment, team isolation, briefing access and staff escalation.
-   Check how a team learns that its assignment changed.
-3. Rehearse recovery with a spare. Explain that scores can persist while guest state is lost.
-   Confirm the replacement assignment before releasing the old one.
-4. At close, reconcile the active, replaced and unused spare ranges against the operator inventory.
-   Retain approved scores. Track teardown failures until the operator verifies cleanup.
+<span id="prepare-a-class"></span>
+<span id="rehearse-a-shared-event"></span>
 
-Use the [organizer guide](https://github.com/OpenRAE/bigrae/blob/v4.2.0/docs/features/ctf-organizer-guide.md) for event-specific controls.
-For capacity planning use measured results from your deployment. Historical attendance does not predict concurrent capacity.
+Teaching the exercise yourself? [Prepare a lesson or rehearse a live event](teaching.md).

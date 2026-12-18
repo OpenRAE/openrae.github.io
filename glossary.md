@@ -1,50 +1,63 @@
-# Glossary
+# OpenRAE glossary
 
-## Describing a world
+Start with the sentence you are trying to understand. For example, “the pack passed validation” tells you that the files met the checker’s rules.
+To find out whether the exercise ran, ask for a run record.
 
-| Term | Meaning in OpenRAE |
+## Describing a scenario
+
+| Term | Meaning | Example |
+| --- | --- | --- |
+| OpenRAE | The open-source project that develops the language and tools for describing and running exercises. | One team writes an exercise and another repeats it. |
+| Scenario | A description of an environment and, when needed, the people, agents and events involved. | A library catalog goes offline during opening hours. |
+| SDL | Scenario Definition Language, the rules for writing a scenario. | [The library file](scenario.md) expresses part of the exercise in YAML. |
+| Node | A named description of a resource. | A server with 2 GiB of RAM. |
+| Infrastructure | The part of the scenario that requests copies of resources and connects them. | One server connected to the reading room network. |
+| Module | A set of declarations another file can import. | [A briefing shared by two teams](modules.md). |
+| Namespace | A name that distinguishes one use of a module from another. | Alpha and Bravo each have their own copy. |
+| Variation point | A choice the author deliberately leaves for the experimenter. | Select one of two approved starting configurations. |
+
+## Sharing files
+
+| Term | What it tells you |
 | --- | --- |
-| OpenRAE | The project connecting the language, authoring tools, environments and research workflows. [Start here](intro.md). |
-| SDL | Scenario Definition Language. The [rules](language.md) for describing a scenario and its constraints. |
-| Scenario | A description of a starting world, with optional participants, changes and objectives. |
-| Node | A named description of a resource such as a host or network. |
-| Infrastructure | Requests for instances of nodes and their relationships, such as links. |
-| Import | A reference to another source. A namespace separates reused names. A pin identifies the expected content. |
-| Variation point | A declared choice in a scenario family. Selecting values produces a particular member. |
-| Realization | What a backend actually supplies under exact, constrained or open requirements. |
-| Profile | A named set of requirements for a purpose. Identify its owner, revision and supported operation. |
+| Environment pack | Which scenario, instructions and supporting files belong together. [Create a draft](pack.md). |
+| Manifest | The pack’s name, version and contents in `pack.yaml`. |
+| Catalog | Where a publisher lists packs. The library catalog in the tutorial is the fictional service inside the exercise. |
+| Kit | Which components an author can reuse, such as a monitoring system. |
+| Materialization | How a tool writes the selected kit components into the receiving pack. |
+| Digest | Whether a file’s bytes match a known value. A single change can produce a different digest. |
+| Provenance | Where the material came from, which version the author used and how they changed it. |
+| Pin | The specific version or digest a reference must match. |
 
-## Packaging and running
+## Running an exercise
 
-| Term | Meaning in OpenRAE |
+| Term | Meaning |
 | --- | --- |
-| Environment pack | A [versioned directory](pack.md) containing a manifest, scenario and supporting material. |
-| Kit | Reusable declarations and assets that an author can add to a pack. |
-| Materialization | Writing the selected kit content into ordinary pack files and recording its origin. |
-| Catalog | A publisher’s collection of packs or the metadata view used to find them. |
-| Digest | A fingerprint of bytes. Matching a digest alone cannot authenticate a publisher. |
-| Provenance | The recorded origin, revisions and transformations of an artifact. |
-| Backend | A system that carries out supported operations for a scenario. |
-| Adapter | Code that connects a contract to a specific runtime, pack family or simulator. |
-| Range | A managed environment for an exercise. [LilRAE](techvault.md) manages local labs. [BigRAE](bigrae.md) manages shared deployments. |
-| TechVault | A fictional company represented by a family of environment packs. |
-| CTF | Capture the flag. An [event](events.md) with scoped tasks, scoring and organizer-managed environments. |
-| MCP | Model Context Protocol. A way for an [agent host](agents.md) to discover and call tools. |
+| Cyber range | A managed lab for running exercises. [Compare the options](ranges.md). |
+| LilRAE | The software that manages a lab on a dedicated host. |
+| BigRAE | The software that manages shared workspaces and ranges for teams. |
+| TechVault | A fictional company whose network and services form a practice environment. |
+| CTF | Capture the flag, a competition with tasks, points and rules set by the organizer. |
+| Backend | The software responsible for carrying out requests such as creating machines. |
+| Adapter | Code that connects OpenRAE to a particular system or family of packs. |
+| Realization | What the backend actually supplied for a scenario. |
+| Participant | A role in the exercise that a person or program can play. |
+| Episode | A period of participation with a defined end, such as an analyst’s shift. |
+| MCP | Model Context Protocol, a way for an application to discover and call [tools for an agent](agents.md). |
 
-## Studying outcomes
+## Interpreting results
 
-| Term | Meaning in OpenRAE |
+| Term | The question it helps answer |
 | --- | --- |
-| Participant | An actor with an assigned role, permitted observations and actions. A person or software can fill the role. |
-| Episode | A bounded period of participation with an end reason and rules for retained state. |
-| Opacity | A property about whether a particular observer can infer a hidden fact. See [the witness example](assurance.md). |
-| Proposition | A fact that can be declared or evaluated from observations. |
-| Assertion | A requirement on a proposition at a stated time or across an interval. |
-| Objective | An intended result with conditions used to assess success. [See a worked clause](standards.md). |
-| Apparatus | The actual equipment, software and settings used for an experiment. |
-| Trial | An assigned experimental case, including choices and a repetition. A run records an execution. |
-| Capture specification | The observations a study asks the apparatus to collect. |
-| Evidence record | A reference to a collected observation with its context and origin. |
-| Derived measure | A value computed from evidence by an identified method. [Trace one result](evidence.md). |
-| Study | A [comparison](study.md) linking questions, assigned conditions, runs, measures and analysis rules. |
-| Conformance | A claim about meeting a particular contract within the tested scope. Check the [profile and evidence](integration.md). |
+| Objective | What is the participant trying to achieve? |
+| Proposition | Which fact can be true or false, such as whether an image is available? |
+| Assertion | When must that fact hold? |
+| Trial | Which combination of case, settings and repetition did the study assign? |
+| Run | What happened during one execution of that trial? |
+| Apparatus | Which machines, software, models and settings did the lab use? |
+| Capture specification | What did the study ask the lab to observe? |
+| Evidence record | Where is the observation and how did the lab obtain it? |
+| Derived measure | What value did a method calculate from [those observations](evidence.md)? |
+| Opacity | When [a secret fact](assurance.md) is true, could the observer see the same thing if it were false? |
+| Profile | Which named set of requirements and operations applies to this test? |
+| Conformance | Which requirements did the implementation meet under the [tested conditions](integration.md)? |

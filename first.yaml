@@ -1,23 +1,19 @@
-name: first-scenario
-description: A small network with one Linux host.
-
+name: library
 nodes:
-  lab-network:
-    type: Switch
-  web:
+  reading-room:
+    type: switch
+  catalog:
     type: compute
-    os: linux
     resources:
-      ram: 2 GiB
       cpu: 1
-
+      ram: 2 GiB
 infrastructure:
-  lab-network:
+  reading-room:
     count: 1
     properties:
-      cidr: 10.0.0.0/24
-      gateway: 10.0.0.1
-  web:
+      cidr: 10.40.0.0/24
+      gateway: 10.40.0.1
+  catalog:
     count: 1
     links:
-      - lab-network
+      - reading-room

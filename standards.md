@@ -1,48 +1,73 @@
-# Specify a standard and a reference example
+# Turn a requirement into a test
 
-Use a scenario to make a requirement reviewable. Publish the requirement, an example implementation
-and a way to assess evidence separately. The following clause is illustrative.
+Suppose a working group asks suppliers to demonstrate that a hospital can recover its clinical systems after an outage.
+One supplier shows that its servers started. Another demonstrates that staff can retrieve records and images.
+Would both pass your test?
 
-## Map one clause to observations
+## Find the ambiguity
 
-> During the recovery window, restore access to clinical records and imaging while retaining an intact backup catalog.
+A draft that says “restore clinical services promptly” leaves two decisions to the supplier.
+Which services must work? When does the allowed time expire?
 
-Read [the hospital example](https://github.com/OpenRAE/rae/blob/main/examples/scenarios/hospital-ransomware-surgery-day.sdl.yaml).
-Find `blue-restore-clinical-services`. Trace the following checks back to the named services.
+The [hospital scenario](https://github.com/OpenRAE/rae/blob/main/examples/scenarios/hospital-ransomware-surgery-day.sdl.yaml)
+gives us a concrete starting point. Its objective `blue-restore-clinical-services` names three checks and a recovery window.
+The rule below is an illustration for a working group.
 
-| Clause element | Example identifier | Evidence to request |
+## Write a clause two suppliers can test
+
+> Within 30 minutes of the declared start of recovery, the test client must retrieve the specified patient record and image.
+> At the final check, the backup catalog must match the approved baseline.
+
+Supply synthetic records, the expected response to each request, a clock and the baseline catalog.
+Specify when to start the timer and how the client records a successful response.
+Leave the choice of storage system and machine placement to the supplier if neither matters to the requirement.
+
+The 30 minutes belong to this example. The scenario’s `recovery-window` has its own timing parameters.
+Check that the configured window and the lab clock implement the published time limit before assessing a supplier.
+
+## Connect the clause to a scenario
+
+| What to check | Identifier in the example | What an assessor needs |
 | --- | --- | --- |
-| Records available | `ehr-api-healthy` | A timestamped service check |
-| Imaging available | `pacs-archive-healthy` | An archive availability observation |
-| Catalog intact | `backup-catalog-intact` | A check against the agreed baseline |
-| Time boundary | `recovery-window` | Start and end events on the declared clock |
+| Access to medical records | `ehr-api-healthy` | A timestamped response with the expected record |
+| Access to images | `pacs-archive-healthy` | A timestamped response with the expected image |
+| Integrity of the backup catalog | `backup-catalog-intact` | A comparison with the baseline at the final check |
 
-Freeze the required outcomes, clock, measurement method and acceptance rule.
-List the choices that vendors may vary, such as placement. State which inputs must remain exact.
-An implementation can meet the rule with a different layout if the rule permits it.
+A health check might test only whether a service answers.
+Inspect what each check does before using it as evidence that the client retrieved the right record.
 
-## Define the assessment
+In SDL, a **proposition** states a fact, such as “the catalog matches the baseline.”
+A **postcondition** requires a fact at the end. An **invariant** requires it throughout an interval.
+If you require continuous integrity, one final comparison is insufficient.
+The [assertion rules](https://github.com/OpenRAE/rae/blob/main/specs/formal/objectives/proposition-and-assertion-semantics.md)
+explain which assertions a scenario objective can use.
 
-A proposition expresses a fact that can come from a declaration or observation.
-A precondition concerns the starting state. An invariant must hold across the stated interval.
+## Demonstrate one implementation
 
-A postcondition concerns the required result. In `objectives.success.assertions` use the permitted
-invariant or postcondition references. A condition can probe a fact. Define any graded score separately.
-Check the [assertion semantics](https://github.com/OpenRAE/rae/blob/main/specs/formal/objectives/proposition-and-assertion-semantics.md)
-for the applicable revision.
+Publish the clause with a [versioned pack](pack.md) and a reference implementation.
+For this example, supply a test client that uses the agreed patient and image IDs. Have it record each request, response and time.
+Include the catalog comparison and instructions for starting the clock.
 
-- **True** means the available evidence establishes the assertion under the rule.
-- **False** means the evidence contradicts it. Retain the observation that failed.
-- **Unknown** means the evidence cannot decide it. Request the missing observation.
-- **Unsupported** describes a facility the assessor lacks. Report the capability gap separately.
+Label the parts other suppliers may replace. Give an independent reviewer the three cases below and ask them to reproduce your verdicts.
 
-## Publish the comparison package
+## Judge three submissions { #define-the-assessment }
 
-Include a normative clause, a versioned [pack](pack.md), a reference implementation,
-an expected passing trace, a failing trace and a case with missing evidence.
-Ask another implementer to classify all three before adopting the rule.
+Assume the catalog matched in every case.
 
-For domain-specific vocabulary, publish the namespace, owner, revision and digest.
-List support for each operation separately. Reject a submission that gives only a profile name.
-See [domain profiles](https://github.com/OpenRAE/rae/blob/main/docs/explain/reference/domain-profiles.md) and
-[backend conformance](integration.md). Any certification decision belongs to the issuing body.
+| Records returned | Image returned | Verdict |
+| --- | --- | --- |
+| Minute 12 | Minute 24 | True. Both requests met the deadline. |
+| Minute 12 | First success at minute 34 | False. The image was late. |
+| Minute 12 | Log missing | Unknown. Request the client record. |
+
+If a supplier cannot record image retrieval at all, report that capability as unsupported.
+An issuing body can decide how to treat an unknown result in its certification process.
+
+## Describe support for a shared vocabulary { #publish-the-comparison-package }
+
+A domain profile gives a group a shared set of terms and rules. Identify the profile by namespace, publisher, revision and digest.
+A name like “Clinical recovery” alone cannot tell an assessor which version a supplier used.
+
+Ask the supplier to list each operation it supports. For example, a tool might read the profile and check its fields,
+while a separate runner performs the timed requests.
+Use the [profile reference](https://github.com/OpenRAE/rae/blob/main/docs/explain/reference/domain-profiles.md) and [backend tests](integration.md) to document that distinction.

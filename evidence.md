@@ -1,29 +1,48 @@
-# Trace a result
+# Check the evidence for one result
 
-Use five small JSON examples to answer one question. **What supports the value `true`?**
-You need only a browser. These are contract fixtures, or example records for testing tools.
-They illustrate a chain of references, without establishing an experimental finding.
+A paper says an agent succeeded in one trial. The authors send you a file with `"value": true`.
+Your job as a reviewer is to decide what you can verify from that file.
 
-## Follow the references backwards
+Use a browser or work from the excerpts below. OpenRAE supplies these example records to test its software.
+They represent a fictional run.
 
-Open the files in order. Search for the identifiers in the right column.
+## Predict what the reviewer can conclude
 
-| Record | What to find |
-| --- | --- |
-| [Study](https://github.com/OpenRAE/rae/blob/main/contracts/fixtures/experiment-core/experiment-study-v1/valid/reference.json) | Find the baseline member and the run it includes. |
-| [Run](https://github.com/OpenRAE/rae/blob/main/contracts/fixtures/experiment-core/experiment-run-v1/valid/reference.json) | Locate `run-techvault-001` and its recorded measures. |
-| [Derived measure](https://github.com/OpenRAE/rae/blob/main/contracts/fixtures/experiment-core/experiment-derived-measure-v1/valid/reference.json) | Find `measure-techvault-foothold-001`. Read its Boolean value and input reference. |
-| [Evidence](https://github.com/OpenRAE/rae/blob/main/contracts/fixtures/experiment-core/experiment-evidence-record-v1/valid/reference.json) | Match `evidence-techvault-network-trace-001` and inspect the origin of the observation. |
-| [Capture specification](https://github.com/OpenRAE/rae/blob/main/contracts/fixtures/experiment-core/experiment-capture-spec-v1/valid/reference.json) | Find `network-trace`. What did the study ask the apparatus to collect? |
+The [result file](https://github.com/OpenRAE/rae/blob/main/contracts/fixtures/experiment-core/experiment-derived-measure-v1/valid/reference.json)
+names the method that calculated the value and the record it used.
 
-## Test the conclusion
+```text
+method_id      foothold-event-detector
+method_version 1.0.0
+ref_id         evidence-techvault-network-trace-001
+value          true
+```
 
-Cover the evidence row. Can you still defend the measure?
-You can read the stored value. You cannot independently check its basis.
-Record the missing observation as unknown. Counting the absence as a failed task changes the result.
+The detector looks for a particular event in a history of the run.
+Can you check whether the event occurred? Decide which file you would request before reading on.
 
-Now imagine the backend could never collect that signal. Record the capability as unsupported.
-To compare treatments, pick an observation available to both or report the gap alongside the result.
+## Locate the record behind the value
 
-You should now be able to give the run ID, the measure, its input and one reason to withhold judgment.
-Use them in a [study handoff](study.md) or inspect the [formal experiment model](https://github.com/OpenRAE/rae/blob/main/specs/formal/experiment-core/README.md).
+1. Open the [evidence record](https://github.com/OpenRAE/rae/blob/main/contracts/fixtures/experiment-core/experiment-evidence-record-v1/valid/reference.json).
+   Match its `evidence_record_id` to the `ref_id` above.
+2. Find `raw_content`. It points to `runs/run-techvault-001/evaluation-history.json`.
+   That is the file you need to inspect to check the event.
+3. Check that the [run record](https://github.com/OpenRAE/rae/blob/main/contracts/fixtures/experiment-core/experiment-run-v1/valid/reference.json)
+   identifies `run-techvault-001`. A history from a different run would answer a different question.
+
+The [capture specification](https://github.com/OpenRAE/rae/blob/main/contracts/fixtures/experiment-core/experiment-capture-spec-v1/valid/reference.json)
+names the requested observation, `network-trace`. The evidence record summarizes what the collector says it saw.
+Neither file contains the event history itself.
+
+## Write the review comment
+
+Here is a review comment you could support with the files you have.
+
+> I can identify the detector, its version and the run it evaluated. To check the result, I need to examine the event history.
+> Can you provide approved access or arrange an independent check?
+
+The record marks the data as internal. Ask for a permitted review method before requesting a copy.
+Until someone checks the history, the result remains unverified. A missing file gives you no reason to change `true` to `false`.
+
+For a claim about a success rate, you would also need to know [which runs the study included](https://github.com/OpenRAE/rae/blob/main/contracts/fixtures/experiment-core/experiment-study-v1/valid/reference.json).
+Try [counting paired cases](study.md#read-a-set-of-paired-results).

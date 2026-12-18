@@ -1,39 +1,49 @@
-# Formal claims and sandboxing
+# What an agent can infer
 
-A reviewer can ask two different questions. What follows from the model?
-What did the deployed system actually enforce? Answer each with the right evidence.
+A supervisor flags some support tickets for private review. The analyst can see the queue but cannot see the flag.
+Can the analyst still work out which tickets the supervisor marked?
 
-## A hidden fact and an observer
+## When a hidden label is obvious { #a-hidden-fact-and-an-observer }
 
-Imagine a participant sees a queue of tickets. A supervisor privately marks one for review.
-Can the participant infer that mark from the order of tickets?
+Imagine the queue contains tickets 41 and 42, in that arrival order.
+Ordinarily the system shows the oldest first. A flagged ticket always moves to the front.
+The analyst knows the arrival order and knows that at most one ticket can be flagged.
 
-In an opacity argument, fix the observer, allowed executions and observation rule.
-For each relevant case where the mark exists, find a permitted case without the mark
-that produces an indistinguishable view. That second case is a **witness**.
-If the marked ticket always appears first and no unmarked execution can produce that order,
-the witness fails. Hiding the field alone would miss the leak through ordering.
+If ticket 42 appears first, the analyst knows it was flagged. There is no other way for it to move ahead of 41.
+Removing the flag from the screen left the ordering rule in plain sight.
 
-The [participant predicate specification](https://github.com/OpenRAE/rae/blob/main/specs/formal/participant-semantics/participant-predicate-opacity.md)
-states the precise conditions. The [research notes](https://github.com/OpenRAE/rae/blob/main/docs/research/participant-opacity/index.md)
-explain their scope. A proof about that model covers only the channels and assumptions it includes.
+Now suppose the queue always sorts by arrival time.
+The analyst sees 41 followed by 42 whether the supervisor flagged 42 or left it alone.
+From the order alone, the analyst cannot tell.
 
-## What a sandbox evaluator needs
+## What a proof must cover
 
-Follow one ticket through the [participant control model](https://github.com/OpenRAE/rae/blob/main/docs/public/participant-control.md).
+Researchers call the second property **opacity**. For every allowed history where the secret is true,
+find an allowed history where it is false and the observer sees exactly the same things.
+That alternative history is a **witness**. One history with no such alternative defeats the claim.
 
-1. Record the world state and the fields this role may see.
-2. Identify the authorized view. Compare it with the message delivered and the observation the agent received.
-3. Check the compliance history for decisions about that message. Keep the supervisor’s private record separate.
-4. Obtain independent evidence for the actual isolation controls, network policy, filesystem boundaries
-   and reset behavior. Mark unmeasured channels as unknown and unsupported facilities as unsupported.
+The example considers one observer and only the queue order.
+If the analyst also receives a notification, repeat the argument with that message included.
+The [formal definition](https://github.com/OpenRAE/rae/blob/main/specs/formal/participant-semantics/participant-predicate-opacity.md)
+asks whether an alternative is possible. It does not say how likely the observer thinks it is.
 
-For example, a correct ticket view provides no evidence about files visible to the same process.
-This distinction matters to the [two planned fellowship studies](uses.md).
+See the [research notes](https://github.com/OpenRAE/rae/blob/main/docs/research/participant-opacity/index.md) for what changes when participants share information.
 
-## Episode endings
+## What to check in a running sandbox { #what-a-sandbox-evaluator-needs }
 
-Read the [analyst shift fixture](https://github.com/OpenRAE/rae/blob/main/contracts/fixtures/sdl/participant-episode-policy-v1/valid/analyst-shift-episode.yaml).
-Follow `ticket-closed` to completion, `shift-ended` to timeout and `queue-stalled` to truncation.
-The policy carries memory across the boundary. An episode ending does not imply a fresh agent.
-Record the end reason and reset policy before [comparing attempts](study.md).
+Now let an AI agent handle the queue. A sandbox limits what the agent can read, change or contact.
+Even if the screen always shows tickets in arrival order, a file in the agent’s workspace could still contain the flag.
+
+<span id="episode-endings"></span>
+
+For each claim, identify an observation that could confirm or contradict it.
+
+| Claim | Evidence to request from the operator |
+| --- | --- |
+| The agent receives only the permitted ticket fields. | Compare the permitted fields with [what reached the agent](participants.md#distinguish-sending-from-seeing). |
+| The agent cannot read the supervisor’s files. | Inspect the actual storage mounts, permissions and independent isolation test results. |
+| Only approved network connections are available. | Compare the deployed policy with observations from the approved test. |
+| A new agent starts with no earlier ticket data. | Check [what survives an episode](participants.md#episode-endings) and inspect the next agent’s starting state. |
+
+If nobody checked a channel, list it as untested. If the deployment cannot perform a required check, state that limitation.
+These are different questions from the proof about ordering. Both matter to the [planned fellowship projects](uses.md#research-at-heron).

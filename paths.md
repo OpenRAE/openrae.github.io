@@ -1,75 +1,84 @@
-# Find a task
+# Find your starting point
 
-Choose the result you need. The first three sections work without a running range.
-If a term is unfamiliar, open the [glossary](glossary.md).
+Choose the question closest to yours. Each link goes directly to the example, instructions or reference that answers it.
 
-## Start with the language
+## I am new to OpenRAE
 
-- [Read a specification in two minutes](intro.md){ #j01 }
-- [See how other teams use OpenRAE](uses.md){ #j02 }
-- [Validate a scenario on your laptop](scenario.md){ #j03 }
-- [Diagnose a reference that passes parsing](scenario.md#see-a-useful-failure){ #j04 }
-- [Find a memory change in a plan](scenario.md#double-the-memory){ #j05 }
-- [Reuse one module in two namespaces](language.md#imports-and-reproducibility){ #j06 }
-- [Check the files supplied with an import](language.md#imports-and-reproducibility){ #j07 }
+- <span id="j01"></span>[What does OpenRAE help me repeat?](intro.md){ #u01 }
+- <span id="j02"></span>[Who has already used it, and for what?](uses.md){ #u02 }
+- [We already automate deployments. What would SDL add?](intro.md#what-you-need-to-run-it){ #u03 }
+- [What does this term mean?](glossary.md){ #u04 }
+- [Can I try an exercise in my browser?](evidence.md){ #u05 }
+- [Which software, if any, do I need to install?](ranges.md){ #u06 }
 
-## Plan or review research
+## I study agents or review research
 
-- [Compare two treatments](study.md#set-one-treatment-and-one-outcome){ #j08 }
-- [Trace a result back to its evidence](evidence.md){ #j09 }
-- [Hand an experiment to a second lab](study.md#hand-off-a-repeatable-attempt){ #j10 }
-- [Analyze paired episodes in Duels](study.md#reuse-paired-traces){ #j11 }
-- [Trace an idea to its academic source](lineage.md){ #j12 }
-- [Cite a version in your methods section](lineage.md#cite-what-you-used){ #j13 }
-- [Reason about a hidden fact](assurance.md#a-hidden-fact-and-an-observer){ #j14 }
-- [Identify the evidence a sandbox claim needs](assurance.md#what-a-sandbox-evaluator-needs){ #j15 }
-- [Distinguish a timeout from truncation](assurance.md#episode-endings){ #j16 }
-- [Match a pack to a study and apparatus](study.md#join-the-inputs){ #j29 }
+- [What research led to OpenRAE?](uses.md#research-at-heron){ #u07 }
+- <span id="j12"></span>[Which ideas came from earlier languages?](lineage.md){ #u08 }
+- [Can I change the scoring rule without running the experiment again?](lineage.md#why-the-scenario-and-the-score-are-separate){ #u09 }
+- <span id="j08"></span>[How do I tell whether a shorter prompt helped?](study.md){ #u10 }
+- [How many starts should I budget for?](study.md#estimate-the-number-of-runs){ #u11 }
+- <span id="j29"></span>[I have an experiment file. What else do I need?](study.md#join-the-inputs){ #u12 }
+- <span id="j09"></span>[What supports a published result?](evidence.md#locate-the-record-behind-the-value){ #u13 }
+- <span id="j10"></span>[Can our lab reproduce another team’s experiment?](repeat.md){ #u14 }
+- <span id="j13"></span>[What belongs in the methods section?](repeat.md#write-the-methods-and-data-availability-statements){ #u15 }
+- <span id="j11"></span>[Where can I get paired agent data?](duels.md){ #u16 }
 
-## Specify a rule or change
+## I need to know what an agent could see
 
-- [Express a standard through a reference example](standards.md){ #j17 }
-- [Classify evidence for a requirement](standards.md#define-the-assessment){ #j18 }
-- [Publish a profile for other implementers](standards.md#publish-the-comparison-package){ #j19 }
-- [Compare two recovery orders](operations.md#compare-two-recovery-orders){ #j20 }
-- [Preview an infrastructure change](operations.md#read-a-change-plan){ #j21 }
-- [Define a rollback acceptance test](operations.md#set-a-rollback-test){ #j22 }
+- <span id="j32"></span>[Which instructions went to each participant?](participants.md){ #u17 }
+- <span id="j16"></span>[Can the next agent remember the previous ticket?](participants.md#episode-endings){ #u18 }
+- <span id="j14"></span>[Could someone infer a fact we kept hidden?](assurance.md){ #u19 }
+- <span id="j15"></span>[How do I check an isolation claim?](assurance.md#what-a-sandbox-evaluator-needs){ #u20 }
 
-## Create and distribute content
+## I write or assess standards
 
-- [Create a draft pack](pack.md){ #j23 }
-- [Check a received pack offline](sharing.md#read-diagnostics-safely){ #j24 }
-- [Review a kit composition](sharing.md#add-reusable-components){ #j25 }
-- [Separate student and instructor material](events.md#prepare-a-class){ #j26 }
-- [Preview the catalog listing](sharing.md#project-a-catalog-entry){ #j27 }
-- [Review integrity and publisher identity](sharing.md#review-a-release){ #j28 }
+- <span id="j17"></span>[How can two suppliers test the same requirement?](standards.md){ #u21 }
+- [What belongs in a reference implementation?](standards.md#demonstrate-one-implementation){ #u22 }
+- <span id="j18"></span>[What verdict fits a missing observation?](standards.md#define-the-assessment){ #u23 }
+- <span id="j19"></span>[How do we describe which parts of a profile we support?](standards.md#publish-the-comparison-package){ #u24 }
 
-## Use a local lab
+## I test recovery and infrastructure changes
 
-- [Check whether your host is suitable](ranges.md#check-the-local-option){ #j30 }
-- [Match the TechVault pack and adapter](techvault.md#check-the-release-before-startup){ #j31 }
-- [Choose between TechVault variants](techvault.md#select-the-right-scenario){ #j32 }
-- [Check readiness after startup](techvault.md#read-a-start-result){ #j33 }
-- [Review an evidence bundle](techvault.md#preserve-evidence-and-finish){ #j34 }
-- [Decide what to preserve before reset](techvault.md#preserve-evidence-and-finish){ #j35 }
+- <span id="j20"></span>[Would a different recovery order have helped?](operations.md){ #u25 }
+- <span id="j21"></span>[Why does this proposed change affect another resource?](changes.md){ #u26 }
+- <span id="j22"></span>[How can I tell if a rollback restored service?](operations.md#set-a-rollback-test){ #u27 }
 
-## Use a shared range or run an event
+## I write or share scenarios
 
-- [Join an approved workspace](bigrae.md){ #j36 }
-- [Estimate hosting and retention obligations](bigrae.md#assess-hosting-costs){ #j37 }
-- [Check availability and image mappings](bigrae.md#check-the-deployment){ #j38 }
-- [Verify a range through teardown](bigrae.md#follow-one-range-through-the-system){ #j39 }
-- [Join a CTF as a participant](events.md#join-a-capture-the-flag-event){ #j40 }
-- [Rehearse an accessible lesson](events.md#prepare-a-class){ #j41 }
-- [Plan event capacity and recovery](events.md#rehearse-a-shared-event){ #j42 }
-- [Track a shared trial and its archive](bigrae.md#coordinate-an-experiment){ #j43 }
+- <span id="j03"></span><span id="j05"></span>[How do I write and check my first file?](scenario.md){ #u28 }
+- <span id="j04"></span>[Why did the planner reject a valid file?](language.md#why-a-valid-file-can-still-fail){ #u29 }
+- [How much can two labs differ?](language.md){ #u30 }
+- <span id="j06"></span>[Can two teams use different versions of a shared briefing?](modules.md){ #u31 }
+- <span id="j07"></span>[How should my tool resolve a submitted file’s imports?](modules.md#read-a-submission-without-relying-on-local-files){ #u32 }
+- <span id="j23"></span>[How do I send an exercise to a colleague?](pack.md){ #u33 }
+- <span id="j24"></span><span id="j28"></span>[Should I trust a pack someone sent me?](sharing.md){ #u34 }
+- <span id="j25"></span>[Can I reuse the same components across several labs?](sharing.md#add-reusable-components){ #u35 }
+- <span id="j27"></span>[What will customers see in a pack listing?](sharing.md#project-a-catalog-entry){ #u36 }
 
-## Build tools and contribute
+## I need a working lab
 
-- [Interpret a backend conformance report](integration.md#read-the-conformance-report){ #j44 }
-- [Check the limits of a simulator adapter](integration.md#evaluate-a-simulator-adapter){ #j45 }
-- [Choose a runtime administration profile](integration.md#select-the-runtime-interface){ #j46 }
-- [Give a coding agent a review task](agents.md){ #j47 }
-- [Review an agent’s proposed pack change](agents.md#review-a-pack-proposal){ #j48 }
-- [Plan a migration from Python to Go](roadmap.md#openrae-sdl-and-runtime){ #j49 }
-- [Find the right project for a defect](sources.md#where-to-ask-or-contribute){ #j50 }
+- <span id="j30"></span><span id="j31"></span>[Can this machine run TechVault?](techvault.md){ #u37 }
+- <span id="j33"></span>[Are all eight hosts reporting?](techvault.md#read-a-start-result){ #u38 }
+- <span id="j34"></span><span id="j35"></span>[What do I save before stopping the lab?](techvault.md#preserve-evidence-and-finish){ #u39 }
+- <span id="j36"></span><span id="j39"></span>[How do I start and finish a session in my workspace?](bigrae.md){ #u40 }
+- <span id="j38"></span>[Why is the scenario visible but unavailable?](bigrae.md#check-the-deployment){ #u41 }
+- <span id="j37"></span>[What will a shared deployment cost us?](hosting.md){ #u42 }
+- <span id="j43"></span>[Did the worker finish before it stopped responding?](hosting.md#recover-an-interrupted-trial){ #u43 }
+
+## I am joining or teaching an exercise
+
+- <span id="j40"></span>[I have an invitation. Where do I sign in?](events.md){ #u44 }
+- <span id="j26"></span><span id="j41"></span>[How can everyone try the same exercise with different levels of help?](teaching.md){ #u45 }
+- <span id="j42"></span>[How many spare labs do we need and who cleans up?](teaching.md#rehearse-a-shared-event){ #u46 }
+
+## I build tools or maintain an installation
+
+- <span id="j44"></span>[Which claims do the integration tests support?](integration.md){ #u47 }
+- <span id="j45"></span>[Can I use a simulator for my study?](integration.md#evaluate-a-simulator-adapter){ #u48 }
+- <span id="j46"></span>[How should my application handle participant access?](integration.md#select-the-runtime-interface){ #u49 }
+- <span id="j47"></span>[Can an agent check my work without changing files?](agents.md){ #u50 }
+- <span id="j48"></span>[What exactly am I approving when an agent edits a pack?](agents.md#review-a-pack-proposal){ #u51 }
+- <span id="j49"></span>[What happens to our Python code and running trials when we switch to Go?](roadmap.md#openrae-sdl-and-runtime){ #u52 }
+- [Which features can I plan around?](roadmap.md){ #u53 }
+- <span id="j50"></span>[Who can help with a defect or a contribution?](sources.md#where-to-ask-or-contribute){ #u54 }

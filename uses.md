@@ -1,47 +1,45 @@
-# Applications and projects
+# Where people use OpenRAE
 
-Start with the decision you need to make. Each example leads to a task you can try.
-The project history below combines public records with accounts from the OpenRAE maintainer.
+A researcher may want another lab to repeat a result. An event organizer may want hundreds of participants to start with equivalent equipment.
+Both need a description of the exercise that someone else can use.
 
-## Where the language came from
+The project history and accounts of field use come from the OpenRAE maintainer. The research links lead to public materials.
 
-**Heron AI Security Research Fellowship, cohort 1, early 2026.** The SDL grew out of work on
-reproducibility in AI research. The problem was practical. A model name and a score leave out
-the world an agent saw and the conditions under which it acted.
-Read the [early environment proposals](https://github.com/Heron-AI-Security/agent-environments)
-and the [research lineage](lineage.md).
+## Research at Heron
 
-**Cohort 2.** The team used OpenRAE to study purple-team agents.
-To ask whether two agents faced comparable conditions, [design a study](study.md)
-and [follow a measured result](evidence.md).
+In early 2026, participants in the first Heron AI Security Research Fellowship cohort began working on the language that became OpenRAE SDL.
+They wanted other labs to be able to reconstruct the environment an AI agent had worked in.
+Read the [original proposals](https://github.com/Heron-AI-Security/agent-environments) and [the research behind the language](lineage.md).
 
-**Cohort 3.** The [Heron fellowship directory](https://www.heronsec.ai/researchfellowship)
-lists two projects of interest. The project teams plan to use OpenRAE SDL in both.
+The second cohort used OpenRAE to study purple-team agents, which bring together the perspectives of security testers and defenders.
+A useful question for a similar study is [what each participant could see](participants.md) when it made a decision.
 
-- Igor Krawczuk’s **formal-eval** will explore which security guarantees researchers can formalize from specifications.
-- Dhivya Chandramouleeswaran and Brad Edwards’ **agent-sandboxing** will study agentic sandboxing.
+Two projects in the [third cohort](https://www.heronsec.ai/researchfellowship) plan to use OpenRAE SDL.
 
-Read [formal claims and sandboxing](assurance.md) for what a specification can establish
-and the additional evidence needed from a running system.
+- Igor Krawczuk’s **formal-eval** project asks which security guarantees researchers can establish from a specification.
+- Dhivya Chandramouleeswaran and Brad Edwards’ **agent-sandboxing** project studies how to isolate agents as they work.
 
-## Decisions from practice
+The [ticket queue example](assurance.md) illustrates the difference between proving a property of a model and checking a running system.
 
-The maintainer reports the following uses. These accounts describe applications.
-They supply no independent performance measurements or customer data.
+## Events and published data
 
-| Setting | Question to bring to the Hub | First task |
-| --- | --- | --- |
-| Post-incident review | Teams cloned customer environments after breaches. Would another recovery order have changed the outcome? | [Compare two recovery plans](operations.md) with a fictional service |
-| Agentic co-hacking CTFs | Organizers specified and ran events for over 600 participants. How does a team get a consistent starting point? | [Rehearse the event](events.md) and check who handles resets |
-| Startup operations | A small technology company specifies and runs its IT infrastructure with OpenRAE. What changes if we increase capacity? | [Preview an infrastructure change](operations.md#read-a-change-plan) before any deployment |
-| Regulation and industry | Regulators and industry groups are considering the approach. How can two vendors interpret a rule consistently? | [Publish a clause and reference example](standards.md) |
+Organizers used OpenRAE to define and run capture the flag events where people worked with AI agents.
+The maintainer reports more than 600 participants. To [plan your event](teaching.md), count teams that will need machines at the same time.
 
-Consideration does not establish adoption or endorsement.
-For a public data source with a defined scope, see [OpenRAE Duels](https://github.com/OpenRAE/duels).
-Its episode counts describe the dataset only.
+You can examine [OpenRAE Duels](duels.md) for records from 40 episodes at BSidesNYC 2026.
+Each episode lets you compare the records of two roles in the same exercise.
 
-## Building tools or content
+## Decisions about real systems
 
-[Create a pack](pack.md) to distribute a lesson, [integrate a backend](integration.md)
-to support a new environment, or [guide an agent](agents.md) through a review.
-Check the [roadmap](roadmap.md) before depending on work in progress.
+After breaches, teams recreated customer environments to try different responses.
+You can [compare recovery orders](operations.md) with a fictional hospital before deciding which parts of your own environment you would need to reproduce.
+
+A small technology company uses OpenRAE to describe and run its IT infrastructure.
+If you are evaluating it for operations, try [reviewing a proposed change](changes.md).
+Check whether your team can explain every resource the plan would add, update or remove.
+
+## Evaluating a standard
+
+Regulators and industry groups are considering OpenRAE as a way to publish both a requirement and a reference implementation.
+A useful pilot gives two suppliers [the same requirement and three sample records](standards.md).
+Ask both to judge each record. Where their answers differ, look for a missing definition in the rule.

@@ -1,42 +1,49 @@
 # OpenRAE
 
-> Start with the two-minute introduction.
+> Read intro.md for an overview or paths.md for a specific question.
 
 ## Start here
 
 - [OpenRAE in two minutes](intro.md)
-- [Find a task](paths.md)
-- [Applications and projects](uses.md)
-- [Choose a range](ranges.md)
+- [Find your question](paths.md)
+- [Who uses OpenRAE](uses.md)
+- [Choose your tools](ranges.md)
 
 ## Tutorials
 
-- [Validate a scenario](scenario.md)
-- [Create a pack](pack.md)
-- [Trace a result](evidence.md)
+- [Model a library network](scenario.md)
+- [Review a result in your browser](evidence.md)
+- [Package a classroom exercise](pack.md)
 
 ## How-to guides
 
-- [Design a study](study.md)
-- [Specify a standard](standards.md)
-- [Compare recovery and changes](operations.md)
-- [Review and share a pack](sharing.md)
-- [Check TechVault on LilRAE](techvault.md)
-- [Use a shared BigRAE range](bigrae.md)
-- [Teach or join an event](events.md)
-- [Integrate a backend](integration.md)
-- [Work with agents](agents.md)
+- [Compare two agents](study.md)
+- [Repeat a study](repeat.md)
+- [Analyze Duels data](duels.md)
+- [Test a written requirement](standards.md)
+- [Compare recovery plans](operations.md)
+- [Review an infrastructure change](changes.md)
+- [Check and share a pack](sharing.md)
+- [Run TechVault on LilRAE](techvault.md)
+- [Use a BigRAE workspace](bigrae.md)
+- [Plan a BigRAE deployment](hosting.md)
+- [Join a CTF](events.md)
+- [Teach or organize an event](teaching.md)
+- [Test a backend](integration.md)
+- [Work with a coding agent](agents.md)
 
 ## Explanation
 
-- [How the SDL works](language.md)
-- [Research lineage](lineage.md)
-- [Formal claims and sandboxing](assurance.md)
+- [What the SDL fixes and leaves open](language.md)
+- [How imports work](modules.md)
+- [Research behind the language](lineage.md)
+- [What an agent can infer](assurance.md)
+- [What each participant sees](participants.md)
 
 ## Reference
 
 - [Glossary](glossary.md)
-- [Versions, sources and support](sources.md)
+- [Versions and contacts](sources.md)
 
 ## Roadmap
 

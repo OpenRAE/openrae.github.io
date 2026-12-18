@@ -1,53 +1,65 @@
-# Technical roadmap
+# What is changing in OpenRAE
 
-Reviewed December 17, 2026. These are engineering directions from the owning projects.
-Milestones describe planned scope. Check the [version guide](sources.md) for the examples you can use today.
+If you are choosing tools for a class or study, start with the [versions used in the guides](sources.md).
+The links below point to the projects’ engineering plans as reviewed on December 18, 2026.
+A milestone groups work that may still change. Check the release you intend to use before committing to a date.
 
-## OpenRAE SDL and runtime
+## Moving from Python to Go { #openrae-sdl-and-runtime }
 
-The [Go migration plan](https://github.com/OpenRAE/rae/blob/d0a0fd403108ec94942763abe0da9693ab0923b1/docs/migration/go-cutover.md) keeps the SDL, schemas and machine-facing
-command, MCP and HTTP contracts. The [Go implementation milestone](https://github.com/OpenRAE/rae/milestone/74)
-tracks the cutover. The intended split puts the executable and control plane HTTP API in
-`OpenRAE/runtime`. `OpenRAE/rae` retains the language, contracts, public Go modules and MCP server.
+The [migration plan](https://github.com/OpenRAE/rae/blob/d0a0fd403108ec94942763abe0da9693ab0923b1/docs/migration/go-cutover.md) changes how applications call OpenRAE.
+After the planned transition, `OpenRAE/runtime` will publish the `raes` executable and the administration HTTP API.
+`OpenRAE/rae` will publish the Go modules, SDL, contracts and MCP server.
 
-If your code imports Python modules, inventory those calls now.
-Choose an equivalent command, API or Go module and compare fixtures before switching.
-The plan removes the Python import API. Go cannot resume Python control-plane stores.
-Finish or archive those runs with their original owner before migrating.
+If your code imports `raes` or `raes_*`, list those imports now.
+The plan removes the Python import API. Decide which calls can use the command line, HTTP, MCP or a Go module.
 
-Other work covers [formal constraints and traces](https://github.com/OpenRAE/rae/milestone/80),
-[validity](https://github.com/OpenRAE/rae/milestone/83), [conformance](https://github.com/OpenRAE/rae/milestone/61)
-and [participant episodes](https://github.com/OpenRAE/rae/milestone/46).
-For experiments, pin the contract revision alongside every claim.
+For example, the [Python reader](https://github.com/OpenRAE/rae/blob/main/implementations/python/packages/raes/parser.py) provides `parse_sdl_file`.
+In the [Go implementation](https://github.com/OpenRAE/rae/blob/d0a0fd403108ec94942763abe0da9693ab0923b1/implementations/go/sdl/scenario.go), `sdl.Parse` validates by default.
+`AuthoredScenario` represents the written structure and `ParseSources` reads a supplied collection of files.
 
-## Environment packs
+Test the [library file and its broken link](scenario.md#see-a-useful-failure) in both implementations.
+Compare the diagnostic location and code with the [Go reference check](https://github.com/OpenRAE/rae/blob/d0a0fd403108ec94942763abe0da9693ab0923b1/implementations/go/internal/sdl/authoring/semantic_infrastructure.go).
+Then compare your own imports, selected values and plans before switching.
 
-The [Go port](https://github.com/OpenRAE/env-packs/milestone/10) and [documentation work](https://github.com/OpenRAE/env-packs/milestone/11)
-affect how authors compose, check and distribute packs.
-Keep a representative pack, its lock data and expected diagnostics for comparison.
-Track catalog and verifier limitations before changing a publishing process.
+**Finish or archive active Python runs first.** The planned Go runtime cannot resume a run from a Python control-plane store.
+Follow the [Go milestone](https://github.com/OpenRAE/rae/milestone/74) for the release that makes the change.
+
+## Language and research
+
+Work on [formal constraints and traces](https://github.com/OpenRAE/rae/milestone/80) and [validity](https://github.com/OpenRAE/rae/milestone/83)
+affects the conclusions you can draw from a run.
+If your study depends on a particular observation, record the rule and version you used.
+Check [participant episodes](https://github.com/OpenRAE/rae/milestone/46) for changes to how a trial ends
+and [conformance](https://github.com/OpenRAE/rae/milestone/61) for which capabilities a test covers.
+
+## Packs and authoring tools
+
+The pack project tracks its own [Go implementation](https://github.com/OpenRAE/env-packs/milestone/10)
+and [author documentation](https://github.com/OpenRAE/env-packs/milestone/11).
+Before changing tools, keep a known pack, its dependencies and the diagnostics you expect.
+Use them to check that your next release still gives recipients the same files.
 
 ## LilRAE
 
-Follow [sandbox work](https://github.com/OpenRAE/lilrae/milestone/42), [kit materialization](https://github.com/OpenRAE/lilrae/milestone/36)
-and the [Go transition](https://github.com/OpenRAE/lilrae/milestone/44).
-For local studies, retain the exact pack, adapter and host qualification.
-Recheck containment and evidence collection on each candidate version.
+The team is working on [isolation](https://github.com/OpenRAE/lilrae/milestone/42),
+[turning kit choices into lab files](https://github.com/OpenRAE/lilrae/milestone/36) and [the Go transition](https://github.com/OpenRAE/lilrae/milestone/44).
+For a course, keep the tested host and pack versions available until you have rehearsed startup, evidence collection and reset on the candidate release.
 
 ## BigRAE
 
-The shared range team tracks [on-premises design](https://github.com/OpenRAE/bigrae/milestone/46),
-[AWS EKS](https://github.com/OpenRAE/bigrae/milestone/33) and [CTF communications](https://github.com/OpenRAE/bigrae/milestone/34).
-The on-premises direction explores RKE2 and Proxmox/KVM.
-Treat those targets as design work until deployment and teardown evidence covers your environment.
-Use the [Google Cloud route](bigrae.md) only with operator qualification.
+The [on-premises design](https://github.com/OpenRAE/bigrae/milestone/46) considers RKE2 and Proxmox/KVM.
+Other milestones cover [AWS EKS](https://github.com/OpenRAE/bigrae/milestone/33) and [event communications](https://github.com/OpenRAE/bigrae/milestone/34).
+The [shared lab guide](bigrae.md) assumes a qualified Google Cloud installation.
+If a different platform is essential, ask for a deployment demonstration there before booking an event.
 
-## Adapters, research data and documentation
+## Simulator adapters
 
-Separate milestones cover [CybORG](https://github.com/OpenRAE/adapters/milestone/1),
-[CyberBattleSim](https://github.com/OpenRAE/adapters/milestone/2) and [NASim](https://github.com/OpenRAE/adapters/milestone/3).
-Check framework pins, task coverage and native reports independently.
+The adapter projects track [CybORG](https://github.com/OpenRAE/adapters/milestone/1),
+[CyberBattleSim](https://github.com/OpenRAE/adapters/milestone/2) and [NASim](https://github.com/OpenRAE/adapters/milestone/3) separately.
+For a paper, look for a completed run of your particular task and a record of how the team collected the results.
 
-The Hub’s next priorities are a recorded repeat across two labs and independent testing of the onboarding paths.
-[Duels](https://github.com/OpenRAE/duels) supplies versioned research data. [Doc tools](https://github.com/OpenRAE/doc-tools)
-supplies shared writing checks. Follow those repositories for changes to datasets and editorial tooling.
+## Hub and documentation
+
+The Hub team plans to record a second lab repeating a published exercise and test the instructions with independent readers.
+Until then, the [repeat checklist](repeat.md) gives both labs a place to record differences.
+Use [the project directory](sources.md#where-to-ask-or-contribute) to report gaps in a specific tool.

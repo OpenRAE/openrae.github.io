@@ -1,67 +1,56 @@
-# How the SDL works
+# Why the same scenario can produce different labs
 
-The Scenario Definition Language describes a world and the constraints that matter to an author.
-YAML is one way to write it. The [section reference](https://github.com/OpenRAE/rae/blob/main/specs/sdl/sections.md)
-defines its vocabulary. The [authority map](https://github.com/OpenRAE/rae/blob/main/specs/authority/authority-boundary.yaml)
-locates the rules, schemas and examples that govern each part.
+Suppose two librarians run a catalog exercise. One lab uses a newer operating system than the other.
+Did someone set up the wrong machine? The answer depends on what the scenario required.
 
-## From description to a run
+## What the author fixes
 
-| Stage | Question | Example |
-| --- | --- | --- |
-| Parse | Does the input have an accepted structure? | A list of links contains a name. |
-| Validate | Do references and rules hold together? | The named network must exist. |
-| Instantiate | Which member of the scenario family did we choose? | Bind a host choice and recheck constraints. |
-| Compile and plan | What must a backend provide and observe? | Separate provisioning, orchestration and evaluation. |
-| Realize | What did the backend actually supply? | Record the image and assigned resources. |
-| Evaluate | What evidence bears on the objective? | Compare service observations with the required window. |
+The [library file](scenario.md) requests one catalog server with one CPU and 2 GiB of memory.
+If a lab supplies 1 GiB, it has failed an **exact** requirement. The catalog might still start.
+A successful start would tell you nothing about whether the lab supplied the requested memory.
 
-In the [first scenario](scenario.md), `nodes.web` describes a resource.
-`infrastructure.web` requests a count and a link. A participant describes who can act.
+For a controlled study, decide which differences could affect your result.
+If you are comparing search times, use the same starting data and specify which search to run.
+Infrastructure automation can build the machines. The scenario also lets you describe who performs that search and what result counts as success.
 
-A policy can restrict what that participant sees. Events can change the world during a run.
-An objective states a result to evaluate. Authors can omit sections they do not need.
+## What the lab chooses { #why-two-faithful-runs-can-differ }
 
-## Why two faithful runs can differ
+Imagine three possible instructions to the operator.
 
-An **exact** requirement fixes a value. A **constrained** choice permits alternatives within a boundary.
-An **open** choice delegates a decision to the backend. For instance, an author could fix memory,
-restrict the permitted images to a family and leave physical placement open.
-An omitted field can also have a defined default. Check its contract before assuming freedom.
+| Instruction | What the operator can choose |
+| --- | --- |
+| Use this image with this exact digest. | Only the specified image qualifies. |
+| Use either of these two images. | Either choice meets the constraint. Record which one ran. |
+| Choose where to place the server. | Placement is open to the operator. |
 
-A backend may supply a value without offering a way to observe it.
-Record that evidence gap separately from the allowed choice.
-See [realization rules](https://github.com/OpenRAE/rae/blob/main/specs/formal/realization/README.md) and
-[design intent](https://github.com/OpenRAE/rae/blob/main/docs/research/language-extensibility/design-intent.md).
+A **backend** is the software that carries out a request on a particular platform.
+It can fill in choices the author left open. Some omitted settings have defaults.
+Check the [rules for those choices](https://github.com/OpenRAE/rae/blob/main/specs/formal/realization/README.md) before assuming an omission gives the backend permission to choose.
 
-## Imports and reproducibility
+## Why a valid file can still fail
 
-Open the [twice-imported scenario](https://github.com/OpenRAE/rae/blob/main/examples/scenarios/participant-control-context/twice-imported.sdl.yaml).
-Follow the [shared descriptor](https://github.com/OpenRAE/rae/blob/main/examples/scenarios/participant-control-context/context-kit.sdl.yaml)
-through `alpha` and `bravo`. Look for the pinned `privacy-instruction` asset and its revised version.
-The namespaces keep the declarations separate even when their source bytes match.
-Compare the participant context with the intent the author withholds.
+Try adding `os: linux` directly below `type: compute` in a copy of the library file.
+Indent both lines equally. Repeat the [validation and planning commands](scenario.md#double-the-memory).
 
-For a trusted checkout, use the [Python file parser](https://github.com/OpenRAE/rae/blob/main/implementations/python/packages/raes/parser.py)
-with `parse_sdl_file(Path("scenario.sdl.yaml"))`. For supplied files, use `parse_sdl_sources`
-with the complete source set. Match each import to its digest and supply the adjacent `raes.lock.json`
-where required.
+The file is valid. In the tutorial version, the planner now exits with status 1.
+With no target specified, it uses an example description of a backend’s capabilities.
 
-Reject missing bytes or mismatched pins. Keep imports within the supplied set.
-The single-file semantic commands in the first lesson cannot resolve this example.
-See [supplied-source parsing](https://github.com/OpenRAE/rae/blob/main/docs/explain/sdl/supplied-source-parsing.md).
+- `provisioner.unsupported-operating-system` means the example backend offers no matching operating system for this request.
+- `realization.under-observed-exact-requirement` means it lacks a way to confirm a required property.
 
-## Python and the Go port
+If Linux matters to your study, ask the operator for a compatible backend and a way to confirm the installed system.
+Deleting the requirement to get a clean plan would change the experiment.
+See the [planning guide](https://github.com/OpenRAE/rae/blob/v11.0.2/docs/public/sdl/validate-compile-plan.md) for using a specific backend description.
 
-The Python reader limits YAML input, builds typed models and checks references and cross-section rules.
-It checks constraints again after parameter binding. A structurally valid family can still lack a selected member.
+## What to compare after a run
 
-In the reviewed [Go package](https://github.com/OpenRAE/rae/blob/d0a0fd403108ec94942763abe0da9693ab0923b1/implementations/go/sdl/scenario.go), `sdl.Parse`
-validates by default. `AuthoredScenario` exposes authored structure and `ParseSources` handles supplied inputs.
-The typed document keeps internal state private. A caller works with copies.
-The [infrastructure validator](https://github.com/OpenRAE/rae/blob/d0a0fd403108ec94942763abe0da9693ab0923b1/implementations/go/internal/sdl/authoring/semantic_infrastructure.go)
-also checks the network link from our example. A matching diagnostic on one example has limited scope.
+For each difference, write down the requested value, the value the operator observed and how they checked it.
+If you cannot determine which image ran, record that uncertainty. A choice can be allowed and still affect the result.
 
-For migration, compare the same source, bindings, diagnostics and resulting plan on both sides.
-Read the [roadmap](roadmap.md) before relying on a ported interface.
-For deeper examples, see the [scenario collection](https://github.com/OpenRAE/rae/blob/main/examples/README.md).
+The [SDL reference](https://github.com/OpenRAE/rae/blob/main/specs/sdl/sections.md) lists the sections you can use to describe a scenario.
+For a question about which rule applies, check the [index of specifications](https://github.com/OpenRAE/rae/blob/main/specs/authority/authority-boundary.yaml).
+For a repeated study, [compare the two lab records](repeat.md).
+
+<span id="imports-and-reproducibility"></span>
+
+If two copies of a file produce different instructions, [check which modules they import](modules.md).

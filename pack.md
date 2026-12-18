@@ -1,51 +1,62 @@
-# Create a pack
+# Package a classroom exercise
 
-An environment pack gives a colleague a scenario, a manifest and the context to use it.
-Create a draft in a disposable local Git repository. This tutorial uses its own example scenario.
+A second instructor wants to teach the [library exercise](scenario.md). You have the network file.
+They also need to know what students should change, where the example came from and how to check it.
 
-## Prepare a catalog
+An **environment pack** is a directory that keeps those pieces together.
+You will build a draft and test it before sharing it with another instructor.
 
-Use Linux, Git, Bash and CPython 3.14. The wizard uses a Linux filesystem operation.
-The published dependencies for this version require a newer Python than some guides list.
-Start in an empty working directory and install into a separate environment.
+## Create an empty catalog
+
+Use Linux, Git, Bash and Python 3.14. The wizard uses a Linux operation to write the finished directory.
+Start outside the previous lesson’s virtual environment. Keep the library file handy.
 
 ```bash
+git init class-exercises
+cd class-exercises
+mkdir environments
 python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install 'raes-env-packs==7.3.0'
-git init lesson-catalog
-cd lesson-catalog
-mkdir environments
 ```
 
-## Inspect before writing
+The new Git repository is a catalog of exercises. Each exercise gets its own directory under `environments/`.
+
+## Preview and create the draft
 
 ```bash
-raes-pack-new example-pack --route minimal --yes --preview
+raes-pack-new library --route minimal --yes --preview
 ```
 
-The preview names five files. It leaves `environments/` empty.
-If the wizard cannot find the catalog, check that you are in `lesson-catalog` and that `environments/` exists.
+Look for `pack.yaml` and `sdl/library.sdl.yaml` among the five proposed files.
+The preview leaves `environments/` empty. If a folder called `library` already exists, start in a fresh catalog.
 
 ```bash
-raes-pack-new example-pack --route minimal --yes
-raes-pack-check environments/example-pack --json
+raes-pack-new library --route minimal --yes
 ```
 
-Expect `created environments/example-pack` and then `"ok": true` with zero diagnostics.
-If the name already exists, use a fresh catalog to preserve your earlier work.
+Expect `created environments/library`. Open the new SDL file. It contains the name of the pack.
+At this point the wizard can validate the draft, even though students have no network to inspect.
 
-## Read the draft like a recipient
+## Give the next reader a task
 
-1. Open `pack.yaml`. Find the identity, draft status and version. Replace the placeholder purpose with one task.
-2. Open `sdl/example-pack.sdl.yaml`. Match the starting environment to the task.
-3. Check `docs/concepts.md` and `docs/attack-path.md` for context and audience.
-   Review `docs/provenance-ledger.yaml` for the origin of the material.
-4. Repeat the check. A static pass still leaves authorship, rights, runtime support and live behavior to review.
+1. Save a fresh copy of [first.yaml](first.yaml){ download="library.sdl.yaml" } over the draft’s `sdl/library.sdl.yaml`.
+   Use the original with 2 GiB of RAM so everyone starts with the same amount.
+2. Open `pack.yaml`. Change the description to “Check which network the catalog uses and double the server memory.”
+3. In `docs/concepts.md` ask students to identify the switch, change the memory and check the new plan.
+4. Replace the placeholder in `docs/attack-path.md` with the steps for this file-only exercise.
+5. In `docs/provenance-ledger.yaml`, set the first entry’s `name` under `sources` to “OpenRAE Hub library exercise”.
+   Review the remaining source and license fields against the [pack format](https://github.com/OpenRAE/env-packs/blob/v7.3.0/docs/public/environment-packs.md).
 
-Keep the catalog for [review and sharing](sharing.md).
-When finished, run `deactivate` and discard only the scratch directory.
-No remote or lab was created.
+## Test the handoff
 
-See the [wizard routes](https://github.com/OpenRAE/env-packs/blob/v7.3.0/docs/public/new-pack-script.md)
-and [pack format](https://github.com/OpenRAE/env-packs/blob/v7.3.0/docs/public/environment-packs.md).
+```bash
+raes-pack-check environments/library --json
+```
+
+Look for `"ok": true` and an empty diagnostics list. If the check reports a problem, start at the file it names.
+Confirm that the scenario and pack both use `library`.
+
+Now try the student instructions using only the draft. Can someone identify the original memory and tell whether it doubled?
+Keep the answer key separate. Run `deactivate` when finished.
+[Review the release details](sharing.md) before publishing the exercise.

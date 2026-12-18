@@ -1,29 +1,39 @@
-# Choose a range
+# Which tools do I need
 
-A cyber range provides the machines and services for an exercise. The same scenario can ask for
-capabilities that only one backend offers. Check the specific pack, adapter and version together.
+You can start with one file. A **cyber range** is a lab where you can start machines and services for an exercise.
+Choose the row that describes what you already have.
 
-| Your situation | Start here | What you need |
-| --- | --- | --- |
-| You want to read, edit or validate | [Local scenario tutorial](scenario.md) | Python 3.14 for the CLI, or a browser for the [evidence exercise](evidence.md) |
-| You have an isolated lab host | [LilRAE and TechVault](techvault.md) | An approved VM, container runtime, compatible content and enough memory |
-| You have access to a shared workspace | [BigRAE](bigrae.md) | An operator-qualified deployment, workspace access and quota |
-| You have an event invitation | [Participant instructions](events.md) | The organizer’s event URL, identity and assigned team |
-| You have a simulator | [Integration guide](integration.md) | A supported adapter, declared capabilities and versioned tests |
+| What you have | First useful step |
+| --- | --- |
+| A browser | [Check a research result](evidence.md) |
+| Python and a text editor | [Describe a library network](scenario.md) |
+| An isolated machine you can rebuild | [Check the local requirements](#check-the-local-option) |
+| A BigRAE workspace | [Try the two-machine example](bigrae.md) |
+| An event invitation | [Find your team](events.md) |
 
-## Check the local option
+## No machines to start
 
-LilRAE manages a project on a dedicated host. Its adapter translates a supported pack into local services.
-For full TechVault, budget **more than 20 GB of RAM**, at least 20 GB of disk plus room for images,
-rootful Docker 28 and cgroup v2. Check the [host requirements](https://github.com/OpenRAE/lilrae/blob/v10.2.0/docs/getting-started/host-requirements.md)
-for the complete system profile. Default outbound access is not contained.
-Use an operator-approved isolated lab and review the [execution boundaries](https://github.com/OpenRAE/lilrae/blob/v10.2.0/docs/getting-started/execution-boundaries.md).
+A researcher can read an existing [dataset](duels.md) and a standards author can [test a clause on paper](standards.md).
+Neither task requires a lab account. To check a scenario on your laptop, install the command-line tools in the tutorial.
+They can catch mistakes in the description before you spend money on infrastructure.
 
-## Check the shared option
+## A lab on your own host { #check-the-local-option }
 
-BigRAE separates the person requesting a range from the services that manage access,
-allocate machines and retain evidence. A participant in an existing deployment needs no cloud installation.
-An operator hosting one must budget for infrastructure, image storage and evidence retention.
+LilRAE runs a lab on a host you control. The TechVault example models a small company, including its website, database and monitoring services.
+The full exercise needs more than 20 GB of RAM and at least 20 GB of disk, plus space for images and evidence.
 
-If neither path fits, use [the change planning exercise](operations.md#read-a-change-plan).
-It creates no running infrastructure.
+Use an approved, isolated machine that you can discard. A default installation can send traffic outside the lab.
+Read the [host requirements](https://github.com/OpenRAE/lilrae/blob/v10.2.0/docs/getting-started/host-requirements.md) before [setting up TechVault](techvault.md).
+
+## A workspace or an invitation
+
+BigRAE lets an operator provide workspaces to multiple teams. If the operator gave you an account,
+start with [your assigned workspace](bigrae.md). For an event, use the link in your invitation.
+
+If you will provide the machines, check [hosting and retention costs](hosting.md) before promising places.
+A catalog listing alone cannot tell you whether your deployment can launch that exercise.
+
+## A simulator you already use
+
+An adapter connects a simulator to OpenRAE. Check [the supported tasks and versions](integration.md#evaluate-a-simulator-adapter)
+before deciding that a simulator can replace the lab in a study.

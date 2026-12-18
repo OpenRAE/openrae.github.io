@@ -1,66 +1,65 @@
-# Design a study
+# Compare two versions of an agent
 
-Start with a comparison a colleague could repeat. Here is a worked design for a service desk agent.
-Use the [evidence tutorial](evidence.md) to check which records you need.
+You are considering a shorter prompt for an agent that handles support tickets.
+It costs less to send. Before you adopt it, you want to know whether the agent still resolves the same tickets.
 
-## Set one treatment and one outcome
+Here is a small example you can adapt. The numbers are illustrative.
 
-Ask whether a shorter briefing changes the fraction of tickets correctly closed within 100 logical steps.
-Hold the model revision, tool permissions, task, starting snapshot, clock and completion rule fixed.
-Vary only the briefing. Assign each starting case to both briefings in a randomized order with fresh state.
-Count a timeout as incomplete. Report unavailable evidence separately and retain its denominator.
+## Choose cases and decide what counts { #set-one-treatment-and-one-outcome }
 
-For example, five starting cases and two briefings require ten independent starts.
-Compare the two outcomes within each case and report the paired differences.
-Keep a record of starting state, seeds, participant memory and model settings.
-A repeated seed alone cannot control an external model service.
+Select five tickets with known solutions. Include at least one case where the correct answer is to ask a person for help.
+Write down the expected outcome for each ticket before testing either prompt.
 
-## Inspect an experiment request
+Give the agent 100 turns per ticket. Count a case as successful if the agent reaches the expected outcome within that limit.
+Count a timeout as incomplete. If the record of what happened is missing, mark the result unknown.
 
-Read the [TechVault smoke request](https://github.com/OpenRAE/rae/blob/main/examples/experiments/techvault-smoke-run.exp.yaml).
-It requests five runs, sequential turns and a budget of 100 logical steps.
-You still need execution records to learn how many finished.
-The [variation example](https://github.com/OpenRAE/rae/blob/main/examples/experiments/techvault-variation-selection.exp.yaml)
-fixes the path and enumerates the host alternatives. List those combinations before assigning repetitions.
+## Give both versions the same starting cases
 
-For larger studies, the [factorial example](https://github.com/OpenRAE/rae/blob/main/docs/explain/reference/typed-factorial-example.md)
-varies a model and a prompt for each of two participants, plus the presence of a relay.
-Two levels for each of five factors yield 32 combinations. Two repetitions need 64 trials.
+Run each ticket once with prompt A and once with prompt B. That gives you ten starts.
+Randomize which prompt goes first for each ticket. Use the same model version, tools, permissions and starting data.
 
-## Join the inputs
+Restore the ticket queue and clear the agent’s memory between starts.
+Otherwise, the second agent may find the ticket already closed or remember an answer from the first attempt.
+[Check the episode rules](participants.md#episode-endings) if you cannot tell what survives a reset.
 
-1. Pin the [pack](sharing.md), scenario snapshot and task revision.
-   Match the task reference in `experiments/*.exp.yaml` to the corresponding `*.task.json`.
-2. Resolve the capture references to `*.capture.json`. Check the required signals against the proposed backend.
-   A missing task or observation blocks that comparison.
-3. Supply the actual apparatus, including backend version, images, model endpoint configuration and clock.
-   Keep credentials outside the handoff. Separate groups with different apparatus unless the design explicitly compares them.
-4. Save the assignment before starting. Reconcile a retry against the original attempt.
-   Give a fresh replacement its own identity and record why it replaced the first attempt.
+## Read a set of paired results
 
-## Hand off a repeatable attempt
+| Ticket | Original prompt A | Short prompt B |
+| --- | --- | --- |
+| 1 | Correct | Correct |
+| 2 | Correct | Timed out |
+| 3 | Timed out | Correct |
+| 4 | Correct | Correct |
+| 5 | Correct | Missing record |
 
-Copy this checklist into your methods record. Give the next lab a permitted way to retrieve each artifact.
+On tickets 1 through 4, each prompt succeeded three times. Look at tickets 2 and 3.
+The prompts solved different cases. If ticket 2 required escalation, find out why the shorter prompt missed it before changing the service.
 
-```text
-Question and decision rule
-Task ID, revision, scenario snapshot and digest
-Pack revision, import pins and selected variations
-Participant policy, model revision, tools, seed and reset
-Requested apparatus and observed differences
-Trial assignment, order, clock and stopping rule
-Capture IDs, evidence locations and measurement method
-Failures, exclusions, retries and replacements
-Comparison rule, uncertainty and unresolved differences
-```
+For ticket 5, [request the missing record](evidence.md). Report that you could compare four of the five pairs.
+This small exercise tells you which cases to investigate. It gives little basis for predicting a result across the entire queue.
 
-Have the second lab fill in the observed differences before comparing scores.
-Use the [experiment contracts](https://github.com/OpenRAE/rae/blob/main/specs/formal/experiment-core/README.md) to exchange machine-readable records.
+## Estimate the number of runs
 
-## Reuse paired traces
+The [TechVault trial request](https://github.com/OpenRAE/rae/blob/main/examples/experiments/techvault-smoke-run.exp.yaml)
+specifies five runs with sequential turns and a limit of 100 logical steps per run.
+To find out how many finished, look for the run records.
 
-[OpenRAE Duels](https://github.com/OpenRAE/duels) documents a version 1.0.0 corpus from BSidesNYC 2026
-using TechVault on LilRAE. The 80 role traces belong to 40 paired episodes.
-Use the episode as the pairing unit. Inspect the `episodes` table and decide which qualification values
-your analysis accepts. Presence in the dataset alone does not establish qualification.
-Report the filter, excluded episodes, dataset version and attribution under the stated CC BY 4.0 terms.
+For a larger design, count each choice that can vary independently.
+In the [two-participant example](https://github.com/OpenRAE/rae/blob/main/docs/explain/reference/typed-factorial-example.md), each participant can use two models and two prompts.
+That gives four choices per participant. The study also tests with and without a message relay.
+You need 4 × 4 × 2 = 32 combinations. Repeating each twice requires 64 starts.
+
+## Check the experiment files before scheduling { #join-the-inputs }
+
+1. Open the pack’s `experiments/*.exp.yaml` file. Match the task ID and version to the corresponding `*.task.json`.
+2. Check which scenario choices vary. The [TechVault example](https://github.com/OpenRAE/rae/blob/main/examples/experiments/techvault-variation-selection.exp.yaml) fixes one path and tries each listed host.
+3. Find the requested observations in `*.capture.json`. Ask the lab operator which of them the system can collect.
+4. Identify the lab software, machine images, model settings and clock you will supply. Record the versions.
+
+If the task asks for a correct resolution but the lab records only that the ticket closed, revise the measurement plan first.
+Keep the assignments with the [materials for a second lab](repeat.md).
+
+<span id="hand-off-a-repeatable-attempt"></span>
+<span id="reuse-paired-traces"></span>
+
+If you already have results, [plan a repeat](repeat.md) or [analyze the paired Duels records](duels.md).
